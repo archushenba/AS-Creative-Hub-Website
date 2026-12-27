@@ -1,0 +1,492 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile for students and clients. PII isolated to owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "businessName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "client"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Publicly readable brand content and contact configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 80 },
+        "slogan": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "instagramHandle": { "type": "string", "maxLength": 80 },
+        "facebookLabel": { "type": "string", "maxLength": 80 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "mission": { "type": "string", "maxLength": 600 },
+        "vision": { "type": "string", "maxLength": 600 },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "tagline", "slogan", "email", "updatedAt"]
+    },
+    "ServiceRecord": {
+      "title": "ServiceRecord",
+      "description": "Editable creative digital service offered by AS Creative Hub.",
+      "type": "object",
+      "properties": {
+        "number": { "type": "string", "maxLength": 8 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "deliverables": { "type": "string", "maxLength": 240 },
+        "startingPrice": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["number", "title", "category", "summary", "deliverables", "updatedAt"]
+    },
+    "PortfolioRecord": {
+      "title": "PortfolioRecord",
+      "description": "Showcase project with optional before/after comparison URLs.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "client": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "year": { "type": "string", "maxLength": 10 },
+        "role": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "challenge": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "beforeImageUrl": { "type": "string", "maxLength": 500 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "year", "summary", "updatedAt"]
+    },
+    "CourseRecord": {
+      "title": "CourseRecord",
+      "description": "Academy course metadata overrides managed by admins (fees, schedule, duration, mode).",
+      "type": "object",
+      "properties": {
+        "number": { "type": "string", "maxLength": 8 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "track": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 500 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "All Levels"] },
+        "duration": { "type": "string", "maxLength": 80 },
+        "fees": { "type": "string", "maxLength": 80 },
+        "schedule": { "type": "string", "maxLength": 120 },
+        "mode": { "type": "string", "maxLength": 60 },
+        "certificateInfo": { "type": "string", "maxLength": 240 },
+        "featured": { "type": "boolean" },
+        "upcoming": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["number", "title", "track", "description", "updatedAt"]
+    },
+    "EnrollmentRecord": {
+      "title": "EnrollmentRecord",
+      "description": "Student course registration and learning progress tracked per authenticated student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "studentEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "maxLength": 140 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "status": { "type": "string", "enum": ["pending", "active", "completed", "withdrawn"] },
+        "progressPercent": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "studentEmail", "courseId", "courseTitle", "level", "status", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "AssignmentRecord": {
+      "title": "AssignmentRecord",
+      "description": "Course materials, assignments, and quiz notices published by admins.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 140 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "kind": { "type": "string", "enum": ["assignment", "material", "quiz"] },
+        "dueLabel": { "type": "string", "maxLength": 80 },
+        "resourceUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "title", "description", "kind", "createdAt"]
+    },
+    "CertificateRecord": {
+      "title": "CertificateRecord",
+      "description": "Admin-issued verifiable student certificate keyed by unique certificate ID.",
+      "type": "object",
+      "properties": {
+        "certId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 140 },
+        "issueDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["verified", "revoked"] },
+        "issuedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certId", "studentId", "studentName", "courseId", "courseTitle", "issueDate", "status", "issuedBy", "createdAt"]
+    },
+    "InquiryRecord": {
+      "title": "InquiryRecord",
+      "description": "Client project booking / inquiry with backend confirmation and workflow status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "businessName": { "type": "string", "maxLength": 120 },
+        "service": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 15, "maxLength": 2000 },
+        "budgetRange": { "type": "string", "maxLength": 80 },
+        "deadline": { "type": "string", "maxLength": 60 },
+        "referenceFileName": { "type": "string", "maxLength": 180 },
+        "referenceFileSize": { "type": "integer" },
+        "additionalNotes": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["submitted", "reviewing", "quoted", "in_progress", "completed", "archived"] },
+        "quotationText": { "type": "string", "maxLength": 400 },
+        "invoiceStatus": { "type": "string", "enum": ["none", "issued", "paid"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "partial", "paid"] },
+        "deliveryNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "email", "service", "description", "status", "invoiceStatus", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "ArticleRecord": {
+      "title": "ArticleRecord",
+      "description": "Blog post or learning resource published by AS Creative Hub.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "body": { "type": "string", "maxLength": 8000 },
+        "readTime": { "type": "string", "maxLength": 30 },
+        "author": { "type": "string", "maxLength": 80 },
+        "downloadLabel": { "type": "string", "maxLength": 100 },
+        "downloadUrl": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "summary", "body", "published", "createdAt", "updatedAt"]
+    },
+    "TestimonialRecord": {
+      "title": "TestimonialRecord",
+      "description": "Real approved client or student testimonial controlled by admins.",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 100 },
+        "organization": { "type": "string", "maxLength": 120 },
+        "kind": { "type": "string", "enum": ["client", "student"] },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["author", "kind", "quote", "approved", "createdAt"]
+    },
+    "PackageRecord": {
+      "title": "PackageRecord",
+      "description": "Editable service or academy pricing tier.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "tagline": { "type": "string", "maxLength": 260 },
+        "priceLabel": { "type": "string", "maxLength": 80 },
+        "turnaround": { "type": "string", "maxLength": 60 },
+        "highlightsText": { "type": "string", "maxLength": 800 },
+        "servicePreset": { "type": "string", "maxLength": 120 },
+        "recommended": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "priceLabel", "updatedAt"]
+    },
+    "FaqRecord": {
+      "title": "FaqRecord",
+      "description": "Frequently asked question displayed on contact and info sections.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "answer": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "category", "updatedAt"]
+    },
+    "MediaRecord": {
+      "title": "MediaRecord",
+      "description": "Curated media library URL registry managed by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "url": { "type": "string", "minLength": 8, "maxLength": 500 },
+        "alt": { "type": "string", "maxLength": 200 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "category": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url", "mediaType", "createdAt"]
+    },
+    "AnnouncementRecord": {
+      "title": "AnnouncementRecord",
+      "description": "Student portal announcement posted by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "createdAt"]
+    },
+    "ResourceItem": {
+      "title": "ResourceItem",
+      "description": "Publicly browseable catalog metadata for Premium and Student resources. Protected download URLs are isolated in resourceSecrets.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "section": { "type": "string", "enum": ["premium", "student"] },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 140 },
+        "fileFormat": { "type": "string", "enum": ["PDF", "ZIP", "IMAGE", "VIDEO", "CANVA", "DOC", "CODE"] },
+        "fileSize": { "type": "string", "maxLength": 40 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "previewSummary": { "type": "string", "maxLength": 1200 },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "downloadCount": { "type": "integer" },
+        "publishedDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "section", "category", "fileFormat", "published", "featured", "downloadCount", "publishedDate", "createdAt", "updatedAt"]
+    },
+    "ResourceSecret": {
+      "title": "ResourceSecret",
+      "description": "Protected download URL, video URL, and storage path for a resource. Never publicly readable.",
+      "type": "object",
+      "properties": {
+        "resourceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "section": { "type": "string", "enum": ["premium", "student"] },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "downloadUrl": { "type": "string", "maxLength": 800 },
+        "videoUrl": { "type": "string", "maxLength": 800 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "accessInstructions": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resourceId", "section", "updatedAt"]
+    },
+    "ResourceCategory": {
+      "title": "ResourceCategory",
+      "description": "Custom resource category created by admins for Premium or Student sections.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "section": { "type": "string", "enum": ["premium", "student"] },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "section", "createdAt"]
+    },
+    "PremiumMember": {
+      "title": "PremiumMember",
+      "description": "Admin-managed active premium membership entitlement keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "plan": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["active", "expired", "revoked"] },
+        "expiresAtLabel": { "type": "string", "maxLength": 40 },
+        "grantedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "plan", "status", "grantedAt", "updatedAt"]
+    },
+    "StudentAccess": {
+      "title": "StudentAccess",
+      "description": "Admin-managed verified student course access list keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "courseIds": { "type": "array", "maxItems": 30, "items": { "type": "string", "maxLength": 128 } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "status", "courseIds", "updatedAt"]
+    },
+    "ResourceBookmark": {
+      "title": "ResourceBookmark",
+      "description": "User bookmark saved under /users/{uid}/bookmarks/{resourceId}.",
+      "type": "object",
+      "properties": {
+        "resourceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "section": { "type": "string", "enum": ["premium", "student"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "fileFormat": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resourceId", "title", "section", "category", "fileFormat", "createdAt"]
+    },
+    "ResourceProgress": {
+      "title": "ResourceProgress",
+      "description": "Student learning progress per resource under /users/{uid}/resourceProgress/{resourceId}.",
+      "type": "object",
+      "properties": {
+        "resourceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resourceId", "completed", "updatedAt"]
+    },
+    "ResourceDownloadLog": {
+      "title": "ResourceDownloadLog",
+      "description": "Download audit log for admin statistics.",
+      "type": "object",
+      "properties": {
+        "resourceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resourceTitle": { "type": "string", "maxLength": 160 },
+        "section": { "type": "string", "enum": ["premium", "student"] },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resourceId", "resourceTitle", "section", "userId", "userEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin UID grants."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student and client profile records."
+    },
+    "/users/{userId}/bookmarks/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceBookmark" },
+      "description": "Personal saved resource bookmarks."
+    },
+    "/users/{userId}/resourceProgress/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceProgress" },
+      "description": "Student learning completion state per resource."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public website settings and content."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceRecord" },
+      "description": "Editable 16+ creative digital services."
+    },
+    "/portfolio/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioRecord" },
+      "description": "Editable portfolio projects and galleries."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseRecord" },
+      "description": "Editable Academy course details."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/EnrollmentRecord" },
+      "description": "Student course enrollments and learning progress."
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/AssignmentRecord" },
+      "description": "Course assignments, quizzes, and resources."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/CertificateRecord" },
+      "description": "Admin-issued verifiable student certificates."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/InquiryRecord" },
+      "description": "Client project bookings and quotation workflow."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/ArticleRecord" },
+      "description": "Published blog articles and downloadable resources."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/TestimonialRecord" },
+      "description": "Approved client and student testimonials."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/PackageRecord" },
+      "description": "Editable service and academy pricing packages."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqRecord" },
+      "description": "Frequently asked questions."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaRecord" },
+      "description": "Admin media library URL references."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/AnnouncementRecord" },
+      "description": "Student portal announcements."
+    },
+    "/resourceItems/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceItem" },
+      "description": "Publicly browseable resource catalog metadata (no protected URLs)."
+    },
+    "/resourceSecrets/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceSecret" },
+      "description": "Protected download/video URLs readable only by authorized members/students or admins."
+    },
+    "/resourceCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ResourceCategory" },
+      "description": "Custom admin-managed resource categories."
+    },
+    "/premiumMembers/{userId}": {
+      "schema": { "$ref": "#/entities/PremiumMember" },
+      "description": "Admin-managed active premium membership entitlements."
+    },
+    "/studentAccess/{userId}": {
+      "schema": { "$ref": "#/entities/StudentAccess" },
+      "description": "Admin-managed student course enrollment access grants."
+    },
+    "/resourceDownloadLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ResourceDownloadLog" },
+      "description": "Download audit log visible only to admins."
+    }
+  }
+}

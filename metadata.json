@@ -1,0 +1,6 @@
+{
+  "name": "AS Creative Hub",
+  "description": "AS Creative Hub – Digital Services & Professional Skill Development Academy offering Graphic Design, Branding, Website Design & Development, Photo/Video Editing, Social Media Design, AI Solutions, Business Digital Services, and live & recorded online professional courses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

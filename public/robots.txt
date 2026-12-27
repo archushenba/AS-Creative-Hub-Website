@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /about/admin
+Disallow: /resources/admin
+
+Sitemap: https://as-creative-hub.ai.studio/sitemap.xml
