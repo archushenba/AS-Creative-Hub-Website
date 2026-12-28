@@ -2,7 +2,7 @@ import { findCourseBySlug } from './courseExtras';
 import { COURSE_SEO_MAP, SERVICE_SEO_MAP } from './seoCatalog';
 import { findServiceBySlug } from './serviceDetails';
 
-export const PUBLIC_SITE_ORIGIN = 'https://as-creative-hub.ai.studio';
+export const PUBLIC_SITE_ORIGIN = 'https://as-creative-hub-website-main.vercel.app';
 
 export type AppRoute =
   | { page: 'home' }
@@ -134,7 +134,7 @@ export function getRouteTitle(route: AppRoute): string {
   const brand = 'AS Creative Hub';
   switch (route.page) {
     case 'home':
-      return `${brand} – Digital Services & Professional Courses`;
+      return `${brand} – Digital Services & Professional Skill Development Academy`;
     case 'about':
       return `About ${brand} – Kovilpatti, Tamil Nadu`;
     case 'about-admin':
@@ -189,7 +189,7 @@ export function getRouteTitle(route: AppRoute): string {
 export function getRouteDescription(route: AppRoute): string {
   switch (route.page) {
     case 'home':
-      return 'AS Creative Hub in Kovilpatti, Tamil Nadu offers Digital Services (Graphic Design, Web Development, Video Editing) and Professional Courses & Skill Development.';
+      return 'AS Creative Hub offers digital services, professional courses and skill development through online learning. Learn • Create • Grow. Based in Kovilpatti, Tamil Nadu.';
     case 'about':
       return 'Learn about AS Creative Hub in Kovilpatti, Tamil Nadu — established in 2026 with two equal divisions: Digital Services and Professional Courses & Skill Development.';
     case 'about-admin':

@@ -4,7 +4,7 @@ import type { AppRoute } from './router';
 import { getServiceDetail } from './serviceDetails';
 import { SERVICES, STUDIO_INFO, ServiceItem } from './studioData';
 
-const PUBLIC_SITE_ORIGIN = 'https://as-creative-hub.ai.studio';
+const PUBLIC_SITE_ORIGIN = 'https://as-creative-hub-website-main.vercel.app';
 
 function localServicePath(slug: string): string {
   return `/services/${encodeURIComponent(slug)}`;
@@ -72,7 +72,7 @@ export interface CourseSeoEntry {
 }
 
 const DEFAULT_OG_IMAGE = `${PUBLIC_SITE_ORIGIN}${STUDIO_INFO.logoOriginal}`;
-const DEFAULT_OG_ALT = 'AS Creative Hub – Digital Services & Professional Courses';
+const DEFAULT_OG_ALT = 'AS Creative Hub – Digital Services & Professional Skill Development Academy';
 
 /**
  * Hand-tuned, unique SEO metadata and cross-division internal links for all 16 official services.

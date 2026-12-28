@@ -24,12 +24,14 @@ export interface ResolvedSocialLink {
   subtitle: string;
 }
 
-export const SITE_CANONICAL_URL = 'https://as-creative-hub.ai.studio/';
+export const SITE_CANONICAL_URL = 'https://as-creative-hub-website-main.vercel.app/';
 export const SITE_LOGO_ABSOLUTE_URL =
-  'https://as-creative-hub.ai.studio/assets/aistudio/AS_Creative_Hub_Luxury_Monogram_Logo_7af3edfa.png';
+  'https://as-creative-hub-website-main.vercel.app/assets/aistudio/AS_Creative_Hub_Luxury_Monogram_Logo_7af3edfa.png';
 
 export const BRAND_POSITIONING_TITLE =
   'AS Creative Hub – Digital Services & Professional Skill Development Academy';
+export const SITE_META_DESCRIPTION =
+  'AS Creative Hub offers digital services, professional courses and skill development through online learning. Learn • Create • Grow. Based in Kovilpatti, Tamil Nadu.';
 export const BRAND_POSITIONING_DESCRIPTION =
   'AS Creative Hub – Digital Services & Professional Skill Development Academy. Two equal divisions: (1) Digital Services including Graphic Design, Branding, Website Design & Development, Photo/Video Editing, Social Media Design, AI Solutions, and Business Digital Services; and (2) Professional Courses & Skill Development offering live and recorded online classes in digital, creative, technical, AI, and freelancing skills.';
 
@@ -123,11 +125,12 @@ export function buildOrganizationJsonLd(settings?: SocialSettingsInput | null) {
 
   const organization: Record<string, unknown> = {
     '@type': 'Organization',
+    '@id': `${SITE_CANONICAL_URL}#organization`,
     name: brandName,
     alternateName: BRAND_POSITIONING_TITLE,
     url: SITE_CANONICAL_URL,
     slogan,
-    description: BRAND_POSITIONING_DESCRIPTION,
+    description: SITE_META_DESCRIPTION,
     email,
     telephone: STUDIO_INFO.phoneDisplay,
     logo: SITE_LOGO_ABSOLUTE_URL,
@@ -185,6 +188,18 @@ export function buildOrganizationJsonLd(settings?: SocialSettingsInput | null) {
     '@context': 'https://schema.org',
     '@graph': [
       organization,
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_CANONICAL_URL}#website`,
+        name: brandName,
+        alternateName: BRAND_POSITIONING_TITLE,
+        url: SITE_CANONICAL_URL,
+        description: SITE_META_DESCRIPTION,
+        inLanguage: 'en-IN',
+        publisher: {
+          '@id': `${SITE_CANONICAL_URL}#organization`,
+        },
+      },
       {
         '@type': 'EducationalOrganization',
         name: `${brandName} Academy`,
