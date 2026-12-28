@@ -149,7 +149,7 @@ test('robots directives and social images resolve accurately across public and a
   assert.equal(durationLabelToIso('Flexible'), undefined);
 
   const svcImg = getRouteSocialImage({ page: 'service-detail', slug: 'graphic-design' });
-  assert.ok(svcImg.url.startsWith('https://as-creative-hub-website-main.vercel.app/assets/'));
+  assert.ok(svcImg.url.startsWith('https://as-creative-hub.ai.studio/assets/'));
   const crsImg = getRouteSocialImage({ page: 'course-detail', slug: 'graphic-design-creative-design' });
-  assert.ok(crsImg.url.startsWith('https://as-creative-hub-website-main.vercel.app/assets/'));
+  assert.ok(crsImg.url.startsWith('https://as-creative-hub.ai.studio/assets/'));
 });

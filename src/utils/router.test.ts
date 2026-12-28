@@ -129,11 +129,11 @@ test('getRouteDescription returns non-empty branded descriptions for About route
 test('public routes have unique SEO titles, unique descriptions, and clean canonical URLs', () => {
   assert.equal(
     getRouteTitle({ page: 'home' }),
-    'AS Creative Hub – Digital Services & Professional Skill Development Academy',
+    'AS Creative Hub – Digital Services & Professional Courses',
   );
   assert.equal(
     getRouteDescription({ page: 'home' }),
-    'AS Creative Hub offers digital services, professional courses and skill development through online learning. Learn • Create • Grow. Based in Kovilpatti, Tamil Nadu.',
+    'AS Creative Hub in Kovilpatti offers digital services, graphic design, web development, video editing, AI solutions and professional online skill development courses.',
   );
 
   const publicRoutes: AppRoute[] = [
@@ -163,10 +163,10 @@ test('public routes have unique SEO titles, unique descriptions, and clean canon
   assert.match(getRouteDescription({ page: 'contact' }), /Kovilpatti/);
   assert.equal(
     getCanonicalUrl({ page: 'contact', subject: 'Video Editing' }),
-    'https://as-creative-hub-website-main.vercel.app/contact',
+    'https://as-creative-hub.ai.studio/contact',
   );
   assert.equal(
     getCanonicalUrl({ page: 'home' }),
-    'https://as-creative-hub-website-main.vercel.app/',
+    'https://as-creative-hub.ai.studio/',
   );
 });

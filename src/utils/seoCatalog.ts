@@ -4,7 +4,7 @@ import type { AppRoute } from './router';
 import { getServiceDetail } from './serviceDetails';
 import { SERVICES, STUDIO_INFO, ServiceItem } from './studioData';
 
-const PUBLIC_SITE_ORIGIN = 'https://as-creative-hub-website-main.vercel.app';
+const PUBLIC_SITE_ORIGIN = 'https://as-creative-hub.ai.studio';
 
 function localServicePath(slug: string): string {
   return `/services/${encodeURIComponent(slug)}`;
@@ -50,6 +50,16 @@ function localCanonical(route: AppRoute): string {
       return `${PUBLIC_SITE_ORIGIN}/resources/item/${encodeURIComponent(route.id)}`;
     case 'resources-admin':
       return `${PUBLIC_SITE_ORIGIN}/resources/admin`;
+    case 'privacy-policy':
+      return `${PUBLIC_SITE_ORIGIN}/privacy-policy`;
+    case 'terms-and-conditions':
+      return `${PUBLIC_SITE_ORIGIN}/terms-and-conditions`;
+    case 'payment-policy':
+      return `${PUBLIC_SITE_ORIGIN}/payment-policy`;
+    case 'refund-and-cancellation-policy':
+      return `${PUBLIC_SITE_ORIGIN}/refund-and-cancellation-policy`;
+    case 'service-delivery-policy':
+      return `${PUBLIC_SITE_ORIGIN}/service-delivery-policy`;
     case 'contact':
       return `${PUBLIC_SITE_ORIGIN}/contact`;
   }
@@ -72,7 +82,7 @@ export interface CourseSeoEntry {
 }
 
 const DEFAULT_OG_IMAGE = `${PUBLIC_SITE_ORIGIN}${STUDIO_INFO.logoOriginal}`;
-const DEFAULT_OG_ALT = 'AS Creative Hub – Digital Services & Professional Skill Development Academy';
+const DEFAULT_OG_ALT = 'AS Creative Hub – Digital Services & Professional Courses';
 
 /**
  * Hand-tuned, unique SEO metadata and cross-division internal links for all 16 official services.
@@ -686,6 +696,70 @@ export function buildRouteJsonLd(route: AppRoute): Record<string, unknown> | nul
           ]),
         ],
       };
+
+    case 'privacy-policy':
+    case 'terms-and-conditions':
+    case 'payment-policy':
+    case 'refund-and-cancellation-policy':
+    case 'service-delivery-policy': {
+      const legalMeta: Record<
+        | 'privacy-policy'
+        | 'terms-and-conditions'
+        | 'payment-policy'
+        | 'refund-and-cancellation-policy'
+        | 'service-delivery-policy',
+        { name: string; description: string }
+      > = {
+        'privacy-policy': {
+          name: 'Privacy Policy',
+          description:
+            'How AS Creative Hub handles name, email address, and phone number submitted for Digital Services and online Professional Courses inquiries.',
+        },
+        'terms-and-conditions': {
+          name: 'Terms & Conditions',
+          description:
+            'Terms & Conditions governing AS Creative Hub Digital Services projects and online Professional Courses & Skill Development.',
+        },
+        'payment-policy': {
+          name: 'Payment Policy',
+          description:
+            'Accepted payment methods (UPI, Google Pay, PhonePe, Bank Transfer) and verification details for AS Creative Hub.',
+        },
+        'refund-and-cancellation-policy': {
+          name: 'Refund & Cancellation Policy',
+          description:
+            'Fair and transparent cancellation and refund considerations for AS Creative Hub Digital Services and Professional Courses.',
+        },
+        'service-delivery-policy': {
+          name: 'Service Delivery Policy',
+          description:
+            'Digital Services deliverable formats (PNG, JPG, PDF), revisions, and online live and recorded course delivery details.',
+        },
+      };
+      const entry = legalMeta[route.page];
+      return {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbList([
+            { name: 'Home', url: homeUrl },
+            { name: entry.name, url: canonical },
+          ]),
+          {
+            '@type': 'WebPage',
+            name: `AS Creative Hub | ${entry.name}`,
+            url: canonical,
+            description: entry.description,
+            dateModified: '2026-12-28',
+            isPartOf: {
+              '@type': 'WebSite',
+              name: STUDIO_INFO.name,
+              url: homeUrl,
+            },
+            publisher: ORG_PROVIDER_REF,
+          },
+        ],
+      };
+    }
 
     case 'contact':
       return {

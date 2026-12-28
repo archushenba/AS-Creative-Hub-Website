@@ -1,8 +1,15 @@
 import { findCourseBySlug } from './courseExtras';
+import {
+  PAYMENT_POLICY,
+  PRIVACY_POLICY,
+  REFUND_AND_CANCELLATION_POLICY,
+  SERVICE_DELIVERY_POLICY,
+  TERMS_AND_CONDITIONS,
+} from './legalPoliciesData';
 import { COURSE_SEO_MAP, SERVICE_SEO_MAP } from './seoCatalog';
 import { findServiceBySlug } from './serviceDetails';
 
-export const PUBLIC_SITE_ORIGIN = 'https://as-creative-hub-website-main.vercel.app';
+export const PUBLIC_SITE_ORIGIN = 'https://as-creative-hub.ai.studio';
 
 export type AppRoute =
   | { page: 'home' }
@@ -22,6 +29,11 @@ export type AppRoute =
   | { page: 'resources-student' }
   | { page: 'resource-detail'; id: string }
   | { page: 'resources-admin' }
+  | { page: 'privacy-policy' }
+  | { page: 'terms-and-conditions' }
+  | { page: 'payment-policy' }
+  | { page: 'refund-and-cancellation-policy' }
+  | { page: 'service-delivery-policy' }
   | { page: 'contact'; subject?: string };
 
 export function parseRoute(pathname: string, search: string = ''): AppRoute {
@@ -57,6 +69,11 @@ export function parseRoute(pathname: string, search: string = ''): AppRoute {
     if (id && !id.includes('/')) return { page: 'resource-detail', id };
     return { page: 'resources' };
   }
+  if (clean === '/privacy-policy') return { page: 'privacy-policy' };
+  if (clean === '/terms-and-conditions') return { page: 'terms-and-conditions' };
+  if (clean === '/payment-policy') return { page: 'payment-policy' };
+  if (clean === '/refund-and-cancellation-policy') return { page: 'refund-and-cancellation-policy' };
+  if (clean === '/service-delivery-policy') return { page: 'service-delivery-policy' };
   if (clean === '/contact') {
     const subject = params.get('subject') || undefined;
     return { page: 'contact', subject };
@@ -101,6 +118,16 @@ export function routeToPath(route: AppRoute): string {
       return `/resources/item/${encodeURIComponent(route.id)}`;
     case 'resources-admin':
       return '/resources/admin';
+    case 'privacy-policy':
+      return '/privacy-policy';
+    case 'terms-and-conditions':
+      return '/terms-and-conditions';
+    case 'payment-policy':
+      return '/payment-policy';
+    case 'refund-and-cancellation-policy':
+      return '/refund-and-cancellation-policy';
+    case 'service-delivery-policy':
+      return '/service-delivery-policy';
     case 'contact':
       return route.subject
         ? `/contact?subject=${encodeURIComponent(route.subject)}`
@@ -134,7 +161,7 @@ export function getRouteTitle(route: AppRoute): string {
   const brand = 'AS Creative Hub';
   switch (route.page) {
     case 'home':
-      return `${brand} – Digital Services & Professional Skill Development Academy`;
+      return `${brand} – Digital Services & Professional Courses`;
     case 'about':
       return `About ${brand} – Kovilpatti, Tamil Nadu`;
     case 'about-admin':
@@ -181,6 +208,16 @@ export function getRouteTitle(route: AppRoute): string {
       return `Resource Preview – ${brand}`;
     case 'resources-admin':
       return `Manage Resources – ${brand} Admin`;
+    case 'privacy-policy':
+      return PRIVACY_POLICY.seoTitle;
+    case 'terms-and-conditions':
+      return TERMS_AND_CONDITIONS.seoTitle;
+    case 'payment-policy':
+      return PAYMENT_POLICY.seoTitle;
+    case 'refund-and-cancellation-policy':
+      return REFUND_AND_CANCELLATION_POLICY.seoTitle;
+    case 'service-delivery-policy':
+      return SERVICE_DELIVERY_POLICY.seoTitle;
     case 'contact':
       return `Contact ${brand} – Digital Services & Course Inquiries`;
   }
@@ -189,7 +226,7 @@ export function getRouteTitle(route: AppRoute): string {
 export function getRouteDescription(route: AppRoute): string {
   switch (route.page) {
     case 'home':
-      return 'AS Creative Hub offers digital services, professional courses and skill development through online learning. Learn • Create • Grow. Based in Kovilpatti, Tamil Nadu.';
+      return 'AS Creative Hub in Kovilpatti offers digital services, graphic design, web development, video editing, AI solutions and professional online skill development courses.';
     case 'about':
       return 'Learn about AS Creative Hub in Kovilpatti, Tamil Nadu — established in 2026 with two equal divisions: Digital Services and Professional Courses & Skill Development.';
     case 'about-admin':
@@ -236,6 +273,16 @@ export function getRouteDescription(route: AppRoute): string {
       return 'Preview resource details, file format, and access instructions on AS Creative Hub.';
     case 'resources-admin':
       return 'Administer AS Creative Hub resource libraries, categories, and member access.';
+    case 'privacy-policy':
+      return PRIVACY_POLICY.metaDescription;
+    case 'terms-and-conditions':
+      return TERMS_AND_CONDITIONS.metaDescription;
+    case 'payment-policy':
+      return PAYMENT_POLICY.metaDescription;
+    case 'refund-and-cancellation-policy':
+      return REFUND_AND_CANCELLATION_POLICY.metaDescription;
+    case 'service-delivery-policy':
+      return SERVICE_DELIVERY_POLICY.metaDescription;
     case 'contact':
       return 'Contact AS Creative Hub in Kovilpatti, Tamil Nadu for Digital Services (design, web, video) or Professional Courses & Skill Development inquiries.';
   }

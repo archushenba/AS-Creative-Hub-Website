@@ -3,4 +3,4 @@ Allow: /
 Disallow: /about/admin
 Disallow: /resources/admin
 
-Sitemap: https://as-creative-hub-website-main.vercel.app/sitemap.xml
+Sitemap: https://as-creative-hub.ai.studio/sitemap.xml

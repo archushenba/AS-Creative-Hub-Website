@@ -36,6 +36,28 @@ const FEATURED_SERVICE_IDS = [
   'ai-creations',
 ];
 
+const HOME_DIGITAL_SERVICES: ReadonlyArray<{ label: string; href: string }> = [
+  { label: 'Graphic Design & Branding', href: '/services/graphic-design' },
+  { label: 'Logo and Social Media Design', href: '/services/social-media-designs' },
+  { label: 'Website Design & Development', href: '/services/website-development' },
+  { label: 'Photo & Video Editing', href: '/services/photography-editing' },
+  { label: 'Animation & Motion Graphics', href: '/services/video-editing-motion' },
+  { label: 'AI Creative Solutions', href: '/services/ai-creations' },
+  { label: 'Digital Marketing Creatives', href: '/services/digital-marketing-creations' },
+  { label: 'Business Design Solutions', href: '/services/branding-identity' },
+];
+
+const HOME_PROFESSIONAL_COURSES: ReadonlyArray<{ label: string; href: string }> = [
+  { label: 'Graphic Design', href: '/courses/graphic-design-creative-design' },
+  { label: 'Web Design & Development', href: '/courses/web-design-development' },
+  { label: 'Video Editing & Animation', href: '/courses/video-editing-animation' },
+  { label: 'Digital Marketing', href: '/courses/digital-marketing-social-media' },
+  { label: 'Artificial Intelligence', href: '/courses/ai-emerging-technology' },
+  { label: 'Programming & Software Development', href: '/courses/programming-software-development' },
+  { label: 'Data Science & Analytics', href: '/courses/data-science-analytics' },
+  { label: 'Professional Skill Development', href: '/courses/communication-professional-development' },
+];
+
 export function HomePage({
   settings,
   liveCourses,
@@ -46,8 +68,6 @@ export function HomePage({
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   const brandName = settings?.brandName?.trim() || STUDIO_INFO.name;
-  const tagline = settings?.tagline?.trim() || STUDIO_INFO.tagline;
-  const slogan = settings?.slogan?.trim() || STUDIO_INFO.slogan;
 
   const totalModules = ACADEMY_COURSES.reduce((sum, c) => sum + c.modules.length, 0);
   const totalTopics = ACADEMY_COURSES.reduce(
@@ -112,23 +132,26 @@ export function HomePage({
         <div className="mx-auto max-w-7xl px-5 pb-20 pt-14 md:px-8 md:pb-24 md:pt-20">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold tracking-[0.22em] text-cyan">
-                {tagline}
+              <p className="text-xs font-semibold tracking-[0.2em] text-cyan">
+                Learn • Create • Grow · Kovilpatti, Tamil Nadu · Est. 2026
               </p>
 
-              <h1 className="font-display mt-5 text-[clamp(2.55rem,5.2vw,4.35rem)] font-bold leading-[1.02] tracking-[-0.03em] text-pearl">
-                <span className="block sm:whitespace-nowrap">{brandName}</span>
-                <span className="aurora-text mt-2 block text-[clamp(2rem,4vw,3.3rem)] leading-[1.08]">
-                  {slogan}
+              <h1 className="font-display mt-5 text-[clamp(2.45rem,4.9vw,4.15rem)] font-bold leading-[1.04] tracking-[-0.03em] text-pearl">
+                <span className="block sm:whitespace-nowrap">
+                  {brandName}
+                  <span className="sr-only"> – </span>
+                </span>
+                <span className="aurora-text mt-2 block text-[clamp(1.9rem,3.6vw,3.05rem)] leading-[1.1]">
+                  Where Ideas Meet Creativity!
                 </span>
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-mist md:text-lg">
                 <strong className="font-semibold text-pearl">
-                  Digital Services &amp; Professional Skill Development Academy.
+                  AS Creative Hub is a Digital Services &amp; Professional Skill Development Academy
                 </strong>{' '}
-                We deliver business digital solutions across design, branding, web, editing, and AI
-                alongside 15 structured online course categories with live and recorded classes.
+                based in Kovilpatti, Tamil Nadu. We bring creative digital solutions and
+                professional online learning opportunities together in one place.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -268,15 +291,30 @@ export function HomePage({
             <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#38bdf8] uppercase">
               Division 01
             </p>
-            <h3 className="font-display mt-2 text-2xl font-bold text-white">Digital Services</h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#cbd5e1]">
-              Graphic Design, Branding, Website Design &amp; Development, Photo/Video Editing,
-              Social Media Design, AI Solutions and Business Digital Services.
-            </p>
+            <h3 className="font-display mt-2 text-2xl font-bold text-white">
+              Our Digital Services
+            </h3>
+            <ul className="mt-4 grid grid-cols-1 gap-2.5 text-sm text-[#cbd5e1] sm:grid-cols-2">
+              {HOME_DIGITAL_SERVICES.map((item) => (
+                <li key={item.label} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8]"
+                  />
+                  <a
+                    href={item.href}
+                    onClick={navClick(item.href)}
+                    className="transition-colors hover:text-[#38bdf8]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <a
               href="/services"
               onClick={navClick('/services')}
-              className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-[#38bdf8] transition-colors hover:text-white"
+              className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-[#38bdf8] transition-colors hover:text-white"
             >
               Explore 16 Services
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -288,22 +326,58 @@ export function HomePage({
               Division 02
             </p>
             <h3 className="font-display mt-2 text-2xl font-bold text-white">
-              Professional Courses &amp; Skill Development
+              Our Professional Courses
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#cbd5e1]">
-              Multiple professional courses covering digital skills, creative skills, technical
-              skills, AI tools and freelancing skills. We provide both live and recorded online
-              classes.
-            </p>
+            <ul className="mt-4 grid grid-cols-1 gap-2.5 text-sm text-[#cbd5e1] sm:grid-cols-2">
+              {HOME_PROFESSIONAL_COURSES.map((item) => (
+                <li key={item.label} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8]"
+                  />
+                  <a
+                    href={item.href}
+                    onClick={navClick(item.href)}
+                    className="transition-colors hover:text-[#38bdf8]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <a
               href="/courses"
               onClick={navClick('/courses')}
-              className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-[#38bdf8] transition-colors hover:text-white"
+              className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-[#38bdf8] transition-colors hover:text-white"
             >
               Explore 15 Course Categories
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
+        </div>
+
+        {/* Online Learning Strip */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#cbd5e1]/20 bg-gradient-to-r from-[#040c1a] via-[#061224] to-[#02050c] p-6 sm:flex-row sm:items-center md:px-7">
+          <div>
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#38bdf8] uppercase">
+              Online Learning · Est. 2026
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#e2e8f0] md:text-base">
+              Explore beginner-friendly online learning opportunities with live and recorded
+              classes.
+            </p>
+            <p className="mt-1 text-xs text-[#94a3b8]">
+              Kovilpatti, Tamil Nadu, India · Learn • Create • Grow
+            </p>
+          </div>
+          <a
+            href="/courses"
+            onClick={navClick('/courses')}
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-[#38bdf8]/45 bg-[#38bdf8]/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-[#38bdf8] hover:text-[#020617]"
+          >
+            View Online Courses
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </section>
 

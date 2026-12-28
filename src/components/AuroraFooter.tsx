@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import { SiteSettingsDoc } from '../lib/firestoreApi';
+import { LEGAL_POLICY_LINKS } from '../utils/legalPoliciesData';
 import { resolveSocialLinks } from '../utils/socialLinks';
 import { STUDIO_INFO } from '../utils/studioData';
 import { buildWhatsAppUrl } from '../utils/studioLogic';
@@ -36,9 +37,9 @@ export function AuroraFooter({ settings, onNavigate }: AuroraFooterProps) {
   return (
     <footer className="border-t border-emerald-line bg-[#020a09] py-14">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:items-start">
           {/* Brand */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <a
               href="/"
               onClick={(e) => {
@@ -67,11 +68,11 @@ export function AuroraFooter({ settings, onNavigate }: AuroraFooterProps) {
           </div>
 
           {/* Navigation */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <p className="text-xs font-semibold tracking-[0.16em] text-pearl uppercase">Explore</p>
             <nav
               aria-label="Footer navigation"
-              className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-mist"
+              className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-mist"
             >
               {link('/', 'Home')}
               {link('/about', 'About')}
@@ -84,8 +85,33 @@ export function AuroraFooter({ settings, onNavigate }: AuroraFooterProps) {
             </nav>
           </div>
 
+          {/* Legal & Policies */}
+          <div className="lg:col-span-3">
+            <p className="text-xs font-semibold tracking-[0.16em] text-pearl uppercase">
+              Legal &amp; Policies
+            </p>
+            <nav
+              aria-label="Legal & Policies navigation"
+              className="mt-4 flex flex-col gap-2.5 text-sm text-mist"
+            >
+              {LEGAL_POLICY_LINKS.map((item) => (
+                <a
+                  key={item.slug}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(item.href);
+                  }}
+                  className="w-fit transition-colors hover:text-[#38bdf8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38bdf8]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
           {/* Direct Contact & External Portfolio */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <p className="text-xs font-semibold tracking-[0.16em] text-pearl uppercase">
               Direct Contact
             </p>

@@ -71,14 +71,16 @@ test('buildVerifiedSameAs and buildOrganizationJsonLd include only valid HTTPS p
   const org = schema['@graph'][0] as Record<string, unknown>;
   assert.equal(org['@type'], 'Organization');
   assert.equal(org.name, 'AS Creative Hub');
-  assert.equal(org.url, 'https://as-creative-hub-website-main.vercel.app/');
+  assert.equal(org.url, 'https://as-creative-hub.ai.studio/');
+  assert.equal(org.foundingDate, '2026');
+  assert.equal(org.slogan, 'Learn • Create • Grow');
   assert.equal(
     org.alternateName,
     'AS Creative Hub – Digital Services & Professional Skill Development Academy',
   );
   assert.equal(
     org.description,
-    'AS Creative Hub offers digital services, professional courses and skill development through online learning. Learn • Create • Grow. Based in Kovilpatti, Tamil Nadu.',
+    'AS Creative Hub in Kovilpatti offers digital services, graphic design, web development, video editing, AI solutions and professional online skill development courses.',
   );
   const catalog = org.hasOfferCatalog as { itemListElement: { name: string }[] };
   assert.deepEqual(
@@ -93,5 +95,5 @@ test('buildVerifiedSameAs and buildOrganizationJsonLd include only valid HTTPS p
   ) as Record<string, unknown> | undefined;
   assert.ok(website, 'Expected WebSite schema node in @graph');
   assert.equal(website.name, 'AS Creative Hub');
-  assert.equal(website.url, 'https://as-creative-hub-website-main.vercel.app/');
+  assert.equal(website.url, 'https://as-creative-hub.ai.studio/');
 });

@@ -21,13 +21,18 @@ import { CoursesPage } from './pages/CoursesPage';
 import { HomePage } from './pages/HomePage';
 import { InspirationsPage } from './pages/InspirationsPage';
 import { LeadershipPage } from './pages/LeadershipPage';
+import { PaymentPolicyPage } from './pages/PaymentPolicyPage';
 import { PortfolioPage } from './pages/PortfolioPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { RefundCancellationPolicyPage } from './pages/RefundCancellationPolicyPage';
 import { ResourceDetailPage } from './pages/ResourceDetailPage';
 import { ResourcesAdminPage } from './pages/ResourcesAdminPage';
 import { ResourcesLibraryPage } from './pages/ResourcesLibraryPage';
 import { ResourcesPage } from './pages/ResourcesPage';
+import { ServiceDeliveryPolicyPage } from './pages/ServiceDeliveryPolicyPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { TermsConditionsPage } from './pages/TermsConditionsPage';
 import { VerifyPage } from './pages/VerifyPage';
 import { AppRoute, getCanonicalUrl, getRouteDescription, getRouteTitle, parseRoute } from './utils/router';
 import { buildRouteJsonLd, getRouteRobots, getRouteSocialImage } from './utils/seoCatalog';
@@ -276,6 +281,16 @@ export function App() {
         return <ResourceDetailPage id={route.id} onNavigate={navigate} />;
       case 'resources-admin':
         return <ResourcesAdminPage onNavigate={navigate} />;
+      case 'privacy-policy':
+        return <PrivacyPolicyPage onNavigate={navigate} />;
+      case 'terms-and-conditions':
+        return <TermsConditionsPage onNavigate={navigate} />;
+      case 'payment-policy':
+        return <PaymentPolicyPage onNavigate={navigate} />;
+      case 'refund-and-cancellation-policy':
+        return <RefundCancellationPolicyPage onNavigate={navigate} />;
+      case 'service-delivery-policy':
+        return <ServiceDeliveryPolicyPage onNavigate={navigate} />;
       case 'contact':
         return (
           <ContactPage
